@@ -104,6 +104,9 @@ function Painel() {
                     <Button asChild size="sm" variant="outline">
                       <Link to="/clientes">Clientes</Link>
                     </Button>
+                    <Button asChild size="sm">
+                      <Link to="/agenda" search={{ shop: m.barbershop.id }}>Agenda</Link>
+                    </Button>
                   </div>
                 </li>
               ))}

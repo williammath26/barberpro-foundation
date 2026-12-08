@@ -34,3 +34,6 @@ use the editor.
 - Multi-tenant: every business table carries a barbershop (tenant) id and RLS restricts rows to members of that barbershop — data of one establishment must never leak to another.
 - Backend is Lovable Cloud; app-internal server logic uses createServerFn, not Edge Functions.
 - Database access rules are documented in docs/database.md; keep it updated with every schema or RLS change.
+
+- Agenda uses shop-local IANA timezone conversion and the existing busy-slot RPC (including time off); always recheck before insertion and keep the database exclusion constraint as the final concurrent-booking guard.
+- Agenda queries are tenant-scoped, user-keyed, and day-bounded; preserve RLS on direct client reads/writes and invalidate availability, day lists, and customer histories after changes.
