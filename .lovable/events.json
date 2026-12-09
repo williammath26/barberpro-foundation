@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.agenda_appointment_booked": {
+      "event_schema_version": 1,
+      "description": "Um novo atendimento é salvo com sucesso pela Agenda.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.agenda_appointment_cancelled": {
+      "event_schema_version": 1,
+      "description": "Um atendimento é atualizado para cancelado com sucesso pela Agenda.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.agenda_availability_consulted": {
+      "event_schema_version": 1,
+      "description": "Uma consulta de disponibilidade da Agenda retorna com sucesso; atualizações automáticas contam, rechecagem interna de reserva não conta.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "busy_interval_count": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "busy_interval_count"
+        ],
+        "type": "object"
+      }
+    },
+    "project.agenda_booking_conflict": {
+      "event_schema_version": 1,
+      "description": "Uma tentativa de reserva falha por indisponibilidade na rechecagem ou por conflito simultâneo recusado pelo banco.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "enum": [
+              "availability_recheck",
+              "database"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

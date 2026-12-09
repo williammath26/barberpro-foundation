@@ -9,6 +9,8 @@
 
 - [x] Barbeiros e horários: cadastro, serviços de cada barbeiro, expediente semanal e folgas.
 
+- [x] Analytics da Agenda: quatro eventos registrados; consultas bem-sucedidas, reservas, cancelamentos e conflitos validados no navegador com respostas simuladas.
+
 ## Pendente
 - [x] Agenda: consulta diária, disponibilidade por serviço/barbeiro e registro com tratamento de conflitos; testes de regras e fluxos simulados passaram.
 - [ ] Validar criação e cancelamento de um atendimento real na Agenda (aguarda cliente cadastrado e um horário real escolhido pelo usuário).

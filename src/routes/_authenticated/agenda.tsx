@@ -215,6 +215,18 @@ function AgendaDay({
   const busyOptions = agendaBusy(userId, shopId, barberId, date, timezone);
   const busy = useQuery({
     ...busyOptions,
+    queryFn: async (context) => {
+      if (!busyOptions.queryFn) throw new Error("Consulta de disponibilidade indisponível.");
+      const intervals = await busyOptions.queryFn(context);
+      try {
+        window.__lovableEvents?.track?.("project.agenda_availability_consulted", {
+          busy_interval_count: intervals.length,
+        });
+      } catch {
+        // Optional analytics must never interrupt availability or appointments.
+      }
+      return intervals;
+    },
     enabled: Boolean(barber && service),
     refetchOnWindowFocus: true,
   });
@@ -251,7 +263,16 @@ function AgendaDay({
         freshBusy,
         Date.now(),
       ).find((s) => s.starts_at === selected);
-      if (!slot) throw new Error("O horário não está mais disponível. Atualize e escolha outro.");
+      if (!slot) {
+        try {
+          window.__lovableEvents?.track?.("project.agenda_booking_conflict", {
+            stage: "availability_recheck",
+          });
+        } catch {
+          // Analytics is best-effort; preserve the booking error.
+        }
+        throw new Error("O horário não está mais disponível. Atualize e escolha outro.");
+      }
       const { error } = await supabase
         .from("appointments")
         .insert({
@@ -268,6 +289,11 @@ function AgendaDay({
       if (error) throw error;
     },
     onSuccess: async () => {
+      try {
+        window.__lovableEvents?.track?.("project.agenda_appointment_booked", {});
+      } catch {
+        // Analytics cannot turn a saved appointment into a failed operation.
+      }
       setSelected("");
       setNotes("");
       setFormError("");
@@ -275,6 +301,15 @@ function AgendaDay({
       await refresh();
     },
     onError: async (error) => {
+      if (error && typeof error === "object" && "code" in error && error.code === "23P01") {
+        try {
+          window.__lovableEvents?.track?.("project.agenda_booking_conflict", {
+            stage: "database",
+          });
+        } catch {
+          // Preserve the original conflict handling if analytics is unavailable.
+        }
+      }
       setFormError(error instanceof Error ? error.message : bookingError(error));
       setSelected("");
       await refresh();
@@ -292,7 +327,14 @@ function AgendaDay({
       if (error) throw error;
       if (!changed.length) throw new Error("Atendimento não encontrado ou sem permissão.");
     },
-    onSuccess: async () => {
+    onSuccess: async (_result, variables) => {
+      if (variables.status === "cancelled") {
+        try {
+          window.__lovableEvents?.track?.("project.agenda_appointment_cancelled", {});
+        } catch {
+          // A confirmed cancellation stays successful without analytics.
+        }
+      }
       toast.success("Status atualizado.");
       await refresh();
     },
