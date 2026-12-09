@@ -31,6 +31,7 @@ export type Database = {
           status: Database["public"]["Enums"]["appointment_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           barber_id: string
           barbershop_id: string
@@ -108,6 +109,7 @@ export type Database = {
           created_at: string
           service_id: string
         }
+        ComputedFields: never
         Insert: {
           barber_id: string
           barbershop_id: string
@@ -156,6 +158,7 @@ export type Database = {
           starts_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           barber_id: string
           barbershop_id: string
@@ -213,6 +216,7 @@ export type Database = {
           profile_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           barbershop_id: string
           bio?: string | null
@@ -264,6 +268,7 @@ export type Database = {
           timezone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -311,6 +316,7 @@ export type Database = {
           profile_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           barbershop_id: string
           created_at?: string
@@ -357,6 +363,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -387,6 +394,7 @@ export type Database = {
           price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           barbershop_id: string
           created_at?: string
@@ -429,6 +437,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           barbershop_id: string
           created_at?: string
@@ -475,6 +484,7 @@ export type Database = {
           updated_at: string
           weekday: number
         }
+        ComputedFields: never
         Insert: {
           barber_id: string
           barbershop_id: string
