@@ -10,7 +10,8 @@
 - [x] Barbeiros e horários: cadastro, serviços de cada barbeiro, expediente semanal e folgas.
 
 ## Pendente
-- [ ] Agenda: tela e testes em desenvolvimento; validação com dados reais depende da disponibilidade do Lovable Cloud.
+- [x] Agenda: consulta diária, disponibilidade por serviço/barbeiro e registro com tratamento de conflitos; testes de regras e fluxos simulados passaram.
+- [ ] Validar criação e cancelamento de um atendimento real na Agenda (aguarda cliente cadastrado e um horário real escolhido pelo usuário).
 - [x] Clientes: cadastro, busca e histórico.
 - [ ] Equipe: convidar administradores e recepcionistas.
 - [ ] Agendamento pelo cliente: página pública escolhendo serviço, barbeiro e horário.
