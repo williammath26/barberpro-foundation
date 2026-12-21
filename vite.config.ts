@@ -9,7 +9,18 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Only public connection settings belong in the browser bundle. The managed
+// runtime also supplies the unprefixed names after a Cloud connection refresh.
+const publicCloudUrl = process.env["VITE_SUPABASE_URL"] || process.env["SUPABASE_URL"];
+const publicCloudKey = process.env["VITE_SUPABASE_PUBLISHABLE_KEY"] || process.env["SUPABASE_PUBLISHABLE_KEY"];
+
 export default defineConfig({
+  vite: {
+    define: {
+      ...(publicCloudUrl ? { "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(publicCloudUrl) } : {}),
+      ...(publicCloudKey ? { "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(publicCloudKey) } : {}),
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
