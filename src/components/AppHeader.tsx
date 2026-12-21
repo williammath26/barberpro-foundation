@@ -13,31 +13,39 @@ export function AppHeader({ shops, activeShopId, onSelectShop }: { shops: MyMemb
   const queryClient = useQueryClient();
   const { theme, toggleTheme } = useTheme();
   const activeShop = shops.find((m) => m.barbershop?.id === activeShopId)?.barbershop ?? null;
+
   async function signOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
     navigate({ to: "/auth", replace: true });
   }
+
   return (
-    <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-border/80 bg-background/90 px-4 py-3 backdrop-blur-md sm:px-6">
-      <Link to="/painel" search={activeShopId ? { shop: activeShopId } : {}} className="rounded-lg font-display text-xl font-bold tracking-tight transition-opacity hover:opacity-80">
-        Agenda<span className="text-primary">aê</span>
+    <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-border/80 bg-background/95 px-4 py-3 backdrop-blur-xl sm:px-6">
+      <Link to="/painel" search={activeShopId ? { shop: activeShopId } : {}} className="rounded-md font-display text-[1.2rem] font-bold tracking-[-0.055em] text-foreground transition-opacity hover:opacity-75">
+        Agenda<span className="text-primary">ê</span>
       </Link>
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-2">
         {activeShop && shops.length > 1 && (
           <Select value={activeShopId} onValueChange={onSelectShop}>
-            <SelectTrigger className="w-36 rounded-xl bg-card sm:w-56" aria-label="Estabelecimento ativo" data-testid="active-shop-switcher">
-              <SelectValue placeholder="Escolher estabelecimento" />
+            <SelectTrigger className="h-9 w-36 rounded-lg border-border/80 bg-card text-xs font-medium shadow-none sm:w-56 sm:text-sm" aria-label="Estabelecimento ativo" data-testid="active-shop-switcher">
+              <SelectValue placeholder="Estabelecimento" />
             </SelectTrigger>
             <SelectContent>{shops.map((m) => <SelectItem key={m.barbershop?.id} value={m.barbershop?.id ?? ""}>{m.barbershop?.name}</SelectItem>)}</SelectContent>
           </Select>
         )}
-        {activeShop && shops.length <= 1 && <span className="max-w-36 truncate rounded-full border border-border/70 bg-card px-3 py-1.5 text-xs font-semibold text-foreground sm:max-w-none sm:text-sm" data-testid="active-shop-indicator">{activeShop.name}</span>}
+        {activeShop && shops.length <= 1 && (
+          <span className="max-w-36 truncate rounded-lg border border-border/70 bg-card px-3 py-2 text-xs font-medium text-muted-foreground sm:max-w-none sm:text-sm" data-testid="active-shop-indicator">
+            {activeShop.name}
+          </span>
+        )}
         <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"} title={theme === "dark" ? "Modo claro" : "Modo escuro"} data-testid="theme-toggle">
-          {theme === "dark" ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+          {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
         </Button>
-        <Button variant="outline" size="sm" onClick={signOut} data-testid="sign-out-button">Sair</Button>
+        <Button variant="ghost" size="sm" onClick={signOut} className="px-3 text-muted-foreground hover:text-foreground" data-testid="sign-out-button">
+          Sair
+        </Button>
       </div>
     </header>
   );
