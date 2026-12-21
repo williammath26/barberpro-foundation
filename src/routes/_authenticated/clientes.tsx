@@ -16,9 +16,9 @@ type CustomerRow = Database["public"]["Tables"]["customers"]["Row"];
 export const Route = createFileRoute("/_authenticated/clientes")({
   head: () => ({
     meta: [
-      { title: "Clientes — BarberPro" },
+      { title: "Clientes — Agendaaê" },
       { name: "description", content: "Cadastro e histórico dos clientes do seu estabelecimento." },
-      { property: "og:title", content: "Clientes — BarberPro" },
+      { property: "og:title", content: "Clientes — Agendaaê" },
       { property: "og:description", content: "Cadastro e histórico dos clientes do seu estabelecimento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

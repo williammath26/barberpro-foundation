@@ -1,6 +1,6 @@
-# BarberPro Foundation
+# Agendaaê
 
-Vamos iniciar o BarberPro, um SaaS de gestão de barbearias.
+O Agendaaê é uma plataforma SaaS de agendamento e organização para estabelecimentos de diferentes segmentos. Reúne agenda, serviços, profissionais e clientes em uma experiência simples e organizada.
 
 Quero utilizar o Lovable Cloud como backend, com PostgreSQL, autenticação, armazenamento e funções de backend.
 

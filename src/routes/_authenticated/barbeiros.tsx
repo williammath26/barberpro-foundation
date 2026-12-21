@@ -19,9 +19,9 @@ type Barber = Database["public"]["Tables"]["barbers"]["Row"];
 export const Route = createFileRoute("/_authenticated/barbeiros")({
   head: () => ({
     meta: [
-      { title: "Profissionais e horários — BarberPro" },
+      { title: "Profissionais e horários — Agendaaê" },
       { name: "description", content: "Cadastre profissionais, os serviços que realizam, expediente e folgas." },
-      { property: "og:title", content: "Profissionais e horários — BarberPro" },
+      { property: "og:title", content: "Profissionais e horários — Agendaaê" },
       { property: "og:description", content: "Cadastre profissionais, os serviços que realizam, expediente e folgas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
