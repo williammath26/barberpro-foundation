@@ -59,7 +59,7 @@ function Index() {
           <div className="floating-note floating-note--top"><span className="note-dot" /> Agenda organizada <strong>●</strong></div>
           <div className="dashboard-preview glass-panel">
             <div className="preview-topbar"><div className="preview-brand"><span className="preview-brand-icon"><CalendarCheck2 className="size-3.5" /></span> Agendaaê</div><span className="preview-avatar">MW</span></div>
-            <div className="preview-heading"><div><span className="preview-kicker">QUARTA-FEIRA, 21 DE DEZEMBRO</span><h3>Bom dia! 👋</h3><p>Veja o que está acontecendo hoje.</p></div><span className="preview-date">21 <small>DEZ</small></span></div>
+            <div className="preview-heading"><div><span className="preview-kicker">SUA AGENDA, HOJE</span><h3>Bom dia! 👋</h3><p>Veja o que está acontecendo hoje.</p></div><span className="preview-date">HOJE</span></div>
             <div className="preview-stats">
               <div><span>Agendamentos</span><strong>12</strong><small>para hoje</small></div>
               <div><span>Profissionais</span><strong>04</strong><small>na equipe</small></div>
