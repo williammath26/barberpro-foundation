@@ -63,10 +63,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Agendaê" },
+      { title: "Agendaaê" },
       { name: "description", content: "Agendamentos simples para o seu estabelecimento." },
-      { name: "author", content: "Agendaê" },
-      { property: "og:title", content: "Agendaê" },
+      { name: "author", content: "Agendaaê" },
+      { property: "og:title", content: "Agendaaê" },
       { property: "og:description", content: "Agendamentos simples para o seu estabelecimento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
