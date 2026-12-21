@@ -1,4 +1,4 @@
-# BarberPro — Arquitetura do produto
+# Agendaaê — Arquitetura do produto
 
 **Status:** decisões arquiteturais iniciais aprovadas  
 **Data:** 2026-11-24  
@@ -7,7 +7,7 @@
 ## 1. Decisões aprovadas
 
 - **Modelo comercial:** cada barbearia contrata e administra seu próprio ambiente lógico.
-- **Aplicativo do cliente:** um único aplicativo BarberPro para Android e iOS, atendendo todas as barbearias.
+- **Aplicativo do cliente:** um único aplicativo Agendaaê para Android e iOS, atendendo todas as barbearias.
 - **Infraestrutura:** compartilhada, com isolamento lógico dos dados por barbearia (multi-tenant).
 - **Agendamento:** disponível tanto no aplicativo quanto em uma página pública responsiva, acessível por link exclusivo da barbearia.
 - **Painel administrativo:** aplicação web para proprietários e equipe.
@@ -17,7 +17,7 @@
 ## 2. Visão de alto nível
 
 ```text
-                 ECOSSISTEMA BARBERPRO
+                 ECOSSISTEMA AGENDAAÊ
                           |
         +-----------------+------------------+
         |                 |                  |
@@ -51,7 +51,7 @@ O usuário pode participar de mais de uma barbearia. A barbearia ativa deve ser 
 
 ### 3.2 Aplicativo único — cliente
 
-Criar um aplicativo React Native com Expo, publicado uma vez como BarberPro para Android e iOS.
+Criar um aplicativo React Native com Expo, publicado uma vez como Agendaaê para Android e iOS.
 
 O app deve:
 - permitir descobrir/selecionar uma barbearia ou entrar por link direto;
@@ -61,13 +61,13 @@ O app deve:
 - mostrar pontos, extrato e recompensas;
 - receber notificações relacionadas à barbearia e aos agendamentos.
 
-A identidade visual do app permanece BarberPro. A identidade da barbearia é aplicada dentro da experiência e nas páginas vinculadas. Não gerar um binário diferente por barbearia.
+A identidade visual do app permanece Agendaaê. A identidade da barbearia é aplicada dentro da experiência e nas páginas vinculadas. Não gerar um binário diferente por barbearia.
 
 ### 3.3 Página pública de agendamento
 
 A aplicação web existente deve oferecer rota pública baseada em slug, por exemplo:
 
-`barberpro.app/b/{slug}`
+`[domínio do Agendaaê]/b/{slug}`
 
 Fluxo:
 1. Carregar somente dados públicos e ativos da barbearia.
