@@ -144,7 +144,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <ThemeProvider>
-        <Outlet />
+        <div className="animate-soft-in">
+          <Outlet />
+        </div>
         <Toaster richColors position="top-center" />
       </ThemeProvider>
     </QueryClientProvider>
