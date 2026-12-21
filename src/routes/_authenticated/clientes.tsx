@@ -17,9 +17,9 @@ export const Route = createFileRoute("/_authenticated/clientes")({
   head: () => ({
     meta: [
       { title: "Clientes — BarberPro" },
-      { name: "description", content: "Cadastro e histórico dos clientes da sua barbearia." },
+      { name: "description", content: "Cadastro e histórico dos clientes do seu estabelecimento." },
       { property: "og:title", content: "Clientes — BarberPro" },
-      { property: "og:description", content: "Cadastro e histórico dos clientes da sua barbearia." },
+      { property: "og:description", content: "Cadastro e histórico dos clientes do seu estabelecimento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -80,12 +80,12 @@ function Clientes() {
       <main className="mx-auto max-w-3xl px-6 py-12">
         <Link to="/painel" className="text-sm text-muted-foreground hover:text-foreground">← Voltar ao painel</Link>
         <h1 className="mt-2 font-display text-4xl font-bold">Clientes</h1>
-        <p className="mt-2 text-muted-foreground">Quem frequenta a sua barbearia e o histórico de cada um.</p>
+        <p className="mt-2 text-muted-foreground">Quem frequenta o seu estabelecimento e o histórico de cada um.</p>
 
         {shops.data && shops.data.length > 1 && (
           <div className="mt-6 max-w-xs">
             <Select value={activeShopId} onValueChange={setShopId}>
-              <SelectTrigger><SelectValue placeholder="Escolher barbearia" /></SelectTrigger>
+              <SelectTrigger><SelectValue placeholder="Escolher estabelecimento" /></SelectTrigger>
               <SelectContent>
                 {shops.data.map((m) => <SelectItem key={m.barbershop?.id} value={m.barbershop?.id ?? ""}>{m.barbershop?.name}</SelectItem>)}
               </SelectContent>
