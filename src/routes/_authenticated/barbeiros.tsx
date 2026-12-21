@@ -19,10 +19,10 @@ type Barber = Database["public"]["Tables"]["barbers"]["Row"];
 export const Route = createFileRoute("/_authenticated/barbeiros")({
   head: () => ({
     meta: [
-      { title: "Barbeiros e horários — BarberPro" },
-      { name: "description", content: "Cadastre barbeiros, os serviços que fazem, expediente e folgas." },
-      { property: "og:title", content: "Barbeiros e horários — BarberPro" },
-      { property: "og:description", content: "Cadastre barbeiros, os serviços que fazem, expediente e folgas." },
+      { title: "Profissionais e horários — BarberPro" },
+      { name: "description", content: "Cadastre profissionais, os serviços que realizam, expediente e folgas." },
+      { property: "og:title", content: "Profissionais e horários — BarberPro" },
+      { property: "og:description", content: "Cadastre profissionais, os serviços que realizam, expediente e folgas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -46,9 +46,9 @@ function BarberForm({ shopId, barber, onDone }: { shopId: string; barber?: Barbe
       ? await supabase.from("barbers").update(values).eq("id", barber.id).eq("barbershop_id", shopId)
       : await supabase.from("barbers").insert({ ...values, barbershop_id: shopId });
     setSaving(false);
-    if (error) { toast.error("Não foi possível salvar o barbeiro."); return; }
+    if (error) { toast.error("Não foi possível salvar o profissional."); return; }
     await qc.invalidateQueries({ queryKey: ["barbers", shopId] });
-    toast.success("Barbeiro salvo.");
+    toast.success("Profissional salvo.");
     onDone();
   }
   return (
@@ -67,7 +67,7 @@ function BarberForm({ shopId, barber, onDone }: { shopId: string; barber?: Barbe
 const ROLE_LABEL: Record<string, string> = {
   owner: "Proprietário",
   admin: "Administrador",
-  barber: "Barbeiro",
+  barber: "Profissional",
   receptionist: "Recepcionista",
 };
 
@@ -121,14 +121,14 @@ function Barbeiros() {
       </header>
       <main className="mx-auto max-w-3xl px-6 py-12">
         <Link to="/painel" className="text-sm text-muted-foreground hover:text-foreground">← Voltar ao painel</Link>
-        <h1 className="mt-2 font-display text-4xl font-bold">Barbeiros e horários</h1>
+        <h1 className="mt-2 font-display text-4xl font-bold">Profissionais e horários</h1>
         <p className="mt-2 text-muted-foreground">Quem trabalha, que serviços faz, expediente e folgas.</p>
 
         {shops.isLoading ? (
           <p className="mt-8 text-muted-foreground">Carregando...</p>
         ) : !shops.data?.length ? (
           <section className="mt-8 rounded-lg border border-border bg-card p-6">
-            <p>Cadastre sua barbearia primeiro.</p>
+            <p>Cadastre seu estabelecimento primeiro.</p>
             <Button asChild className="mt-4"><Link to="/painel">Ir para o painel</Link></Button>
           </section>
         ) : (
@@ -136,7 +136,7 @@ function Barbeiros() {
             {shops.data.length > 1 && (
               <div className="mt-8 max-w-xs">
                 <Select value={activeShopId} onValueChange={(v) => { setShopId(v); setOpenId(null); }}>
-                  <SelectTrigger><SelectValue placeholder="Escolher barbearia" /></SelectTrigger>
+                  <SelectTrigger><SelectValue placeholder="Escolher estabelecimento" /></SelectTrigger>
                   <SelectContent>
                     {shops.data.map((m) => (
                       <SelectItem key={m.barbershop?.id} value={m.barbershop?.id ?? ""}>{m.barbershop?.name}</SelectItem>
@@ -148,25 +148,25 @@ function Barbeiros() {
             <section className="mt-6">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <h2 className="font-display text-2xl font-bold">{activeShop?.barbershop?.name}</h2>
-                {canManage && !creating && !editing && <Button size="sm" onClick={() => setCreating(true)}>Novo barbeiro</Button>}
+                {canManage && !creating && !editing && <Button size="sm" onClick={() => setCreating(true)}>Novo profissional</Button>}
               </div>
               {!canManage && (
                 <p className="mb-4 rounded-lg border border-border bg-secondary/40 px-4 py-3 text-sm text-muted-foreground">
-                  Você está aqui como {ROLE_LABEL[activeShop?.role ?? ""]}. Só o proprietário ou o administrador pode alterar barbeiros e horários.
+                  Você está aqui como {ROLE_LABEL[activeShop?.role ?? ""]}. Só o proprietário ou o administrador pode alterar profissionais e horários.
                 </p>
               )}
               {canManage && (creating || editing) && (
                 <div className="mb-6 rounded-lg border border-border bg-card p-6">
-                  <h3 className="mb-4 font-display text-xl font-bold">{editing ? "Editar barbeiro" : "Novo barbeiro"}</h3>
+                  <h3 className="mb-4 font-display text-xl font-bold">{editing ? "Editar profissional" : "Novo profissional"}</h3>
                   <BarberForm key={editing?.id ?? "new"} shopId={activeShopId} {...(editing ? { barber: editing } : {})} onDone={() => { setCreating(false); setEditing(null); }} />
                 </div>
               )}
               {barbers.isLoading ? (
                 <p className="text-muted-foreground">Carregando...</p>
               ) : barbers.isError ? (
-                <p className="text-destructive">Não foi possível carregar os barbeiros.</p>
+                <p className="text-destructive">Não foi possível carregar os profissionais.</p>
               ) : !barbers.data?.length ? (
-                <p className="rounded-lg border border-dashed border-border p-6 text-muted-foreground">Nenhum barbeiro cadastrado ainda.</p>
+                <p className="rounded-lg border border-dashed border-border p-6 text-muted-foreground">Nenhum profissional cadastrado ainda.</p>
               ) : (
                 <ul className="grid gap-3">
                   {barbers.data.map((b) => (

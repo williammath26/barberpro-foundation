@@ -33,12 +33,12 @@ export const Route = createFileRoute("/_authenticated/servicos")({
       { title: "Serviços — BarberPro" },
       {
         name: "description",
-        content: "Cadastre os serviços da sua barbearia com nome, preço e duração.",
+        content: "Cadastre os serviços do seu estabelecimento com nome, preço e duração.",
       },
       { property: "og:title", content: "Serviços — BarberPro" },
       {
         property: "og:description",
-        content: "Cadastre os serviços da sua barbearia com nome, preço e duração.",
+        content: "Cadastre os serviços do seu estabelecimento com nome, preço e duração.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/_authenticated/servicos")({
 const ROLE_LABEL: Record<string, string> = {
   owner: "Proprietário",
   admin: "Administrador",
-  barber: "Barbeiro",
+  barber: "Profissional",
   receptionist: "Recepcionista",
 };
 
@@ -139,14 +139,14 @@ function Servicos() {
         </Link>
         <h1 className="mt-2 font-display text-4xl font-bold">Serviços</h1>
         <p className="mt-2 text-muted-foreground">
-          O que a sua barbearia oferece, com preço e duração de cada atendimento.
+          O que o seu estabelecimento oferece, com preço e duração de cada atendimento.
         </p>
 
         {shops.isLoading ? (
           <p className="mt-8 text-muted-foreground">Carregando...</p>
         ) : !shops.data?.length ? (
           <section className="mt-8 rounded-lg border border-border bg-card p-6">
-            <p>Cadastre sua barbearia para começar a listar serviços.</p>
+            <p>Cadastre seu estabelecimento para começar a listar serviços.</p>
             <Button asChild className="mt-4">
               <Link to="/painel">Ir para o painel</Link>
             </Button>
@@ -157,7 +157,7 @@ function Servicos() {
               <div className="mt-8 max-w-xs">
                 <Select value={activeShopId} onValueChange={setShopId}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Escolher barbearia" />
+                    <SelectValue placeholder="Escolher estabelecimento" />
                   </SelectTrigger>
                   <SelectContent>
                     {shops.data.map((m) => (
