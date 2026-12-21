@@ -1,4 +1,4 @@
-# Roadmap — BarberPro
+# Roadmap — Agendaaê
 
 ## Concluído
 - [x] Infraestrutura: Lovable Cloud ativo, projeto React + TypeScript inicializado.
