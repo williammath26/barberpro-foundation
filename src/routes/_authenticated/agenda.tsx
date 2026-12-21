@@ -65,12 +65,12 @@ export const Route = createFileRoute("/_authenticated/agenda")({
       { title: "Agenda — BarberPro" },
       {
         name: "description",
-        content: "Consulte horários disponíveis e organize os atendimentos da sua barbearia.",
+        content: "Consulte horários disponíveis e organize os atendimentos do seu estabelecimento.",
       },
       { property: "og:title", content: "Agenda — BarberPro" },
       {
         property: "og:description",
-        content: "Consulte horários disponíveis e organize os atendimentos da sua barbearia.",
+        content: "Consulte horários disponíveis e organize os atendimentos do seu estabelecimento.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -85,7 +85,7 @@ function AgendaError() {
     <main className="mx-auto max-w-3xl p-8">
       <h1 className="font-display text-3xl font-bold">Agenda indisponível</h1>
       <p className="my-4 text-muted-foreground">
-        Não foi possível carregar os dados da barbearia. Nenhum atendimento foi alterado.
+        Não foi possível carregar os dados do estabelecimento. Nenhum atendimento foi alterado.
       </p>
       <div className="flex gap-3">
         <Button onClick={() => router.invalidate()}>Tentar novamente</Button>
@@ -122,7 +122,7 @@ function Agenda() {
         </p>
         {!shop || !membership ? (
           <div className="mt-8 rounded-lg border border-border p-6">
-            Cadastre sua barbearia no{" "}
+            Cadastre seu estabelecimento no{" "}
             <Link to="/painel" className="underline">
               painel
             </Link>{" "}
@@ -132,7 +132,7 @@ function Agenda() {
           <>
             <div className="mt-8 grid gap-4 rounded-lg border border-border bg-card p-5 sm:grid-cols-2">
               <div>
-                <Label htmlFor="agenda-shop">Barbearia</Label>
+                <Label htmlFor="agenda-shop">Estabelecimento</Label>
                 <select
                   id="agenda-shop"
                   className="mt-2 h-10 w-full rounded-md border border-input bg-background px-3"
@@ -252,7 +252,7 @@ function AgendaDay({
   const save = useMutation({
     mutationFn: async () => {
       if (!canBook || !barber || !service || !data.customers.some((c) => c.id === customerId))
-        throw new Error("Selecione cliente, barbeiro e serviço.");
+        throw new Error("Selecione cliente, profissional e serviço.");
       // Re-read occupancy before saving; the database EXCLUDE constraint is the final concurrency guard.
       const freshBusy = await queryClient.fetchQuery(busyOptions);
       const slot = availableSlots(
@@ -357,7 +357,7 @@ function AgendaDay({
         )}
         <div className="mt-5 grid gap-4">
           <div>
-            <Label htmlFor="booking-barber">Barbeiro</Label>
+            <Label htmlFor="booking-barber">Profissional</Label>
             <select
               id="booking-barber"
               className="mt-2 h-10 w-full rounded-md border border-input bg-background px-3"
@@ -370,7 +370,7 @@ function AgendaDay({
                 setFormError("");
               }}
             >
-              <option value="">Escolha um barbeiro</option>
+              <option value="">Escolha um profissional</option>
               {data.barbers.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.display_name}
@@ -379,7 +379,7 @@ function AgendaDay({
             </select>
             {!data.barbers.length && (
               <p className="mt-2 text-sm text-muted-foreground">
-                Nenhum barbeiro ativo disponível para você.
+                Nenhum profissional ativo disponível para você.
               </p>
             )}
           </div>
@@ -404,7 +404,7 @@ function AgendaDay({
             </select>
             {barber && !offered.length && (
               <p className="mt-2 text-sm text-muted-foreground">
-                Este barbeiro não tem serviços ativos vinculados.
+                Este profissional não tem serviços ativos vinculados.
               </p>
             )}
           </div>
@@ -575,7 +575,7 @@ function AgendaDay({
                 </div>
                 <h3 className="mt-3 font-semibold">{a.customer?.full_name ?? "Cliente"}</h3>
                 <p className="text-sm text-muted-foreground">
-                  {a.barber?.display_name ?? "Barbeiro"} · {a.service?.name ?? "Serviço"}
+                  {a.barber?.display_name ?? "Profissional"} · {a.service?.name ?? "Serviço"}
                 </p>
                 <p className="mt-1 text-sm">
                   {formatBRL(a.price)} · {a.duration_minutes} min
