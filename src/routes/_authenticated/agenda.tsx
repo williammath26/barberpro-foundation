@@ -62,12 +62,12 @@ export const Route = createFileRoute("/_authenticated/agenda")({
   ),
   head: () => ({
     meta: [
-      { title: "Agenda — BarberPro" },
+      { title: "Agenda — Agendaaê" },
       {
         name: "description",
         content: "Consulte horários disponíveis e organize os atendimentos do seu estabelecimento.",
       },
-      { property: "og:title", content: "Agenda — BarberPro" },
+      { property: "og:title", content: "Agenda — Agendaaê" },
       {
         property: "og:description",
         content: "Consulte horários disponíveis e organize os atendimentos do seu estabelecimento.",
