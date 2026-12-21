@@ -12,10 +12,10 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Entrar ou criar conta — BarberPro" },
-      { name: "description", content: "Acesse o BarberPro ou crie sua conta gratuitamente." },
-      { property: "og:title", content: "Entrar ou criar conta — BarberPro" },
-      { property: "og:description", content: "Acesse o BarberPro ou crie sua conta." },
+      { title: "Entrar ou criar conta — Agendaaê" },
+      { name: "description", content: "Acesse o Agendaaê ou crie sua conta gratuitamente." },
+      { property: "og:title", content: "Entrar ou criar conta — Agendaaê" },
+      { property: "og:description", content: "Acesse o Agendaaê ou crie sua conta." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -97,8 +97,8 @@ function AuthPage() {
   }
 
   const titles: Record<Mode, [string, string]> = {
-    signin: ["Bem-vindo de volta", "Entre para acessar sua barbearia."],
-    signup: ["Crie sua conta", "Comece a organizar sua barbearia hoje."],
+    signin: ["Bem-vindo de volta", "Entre para acessar seu estabelecimento."],
+    signup: ["Crie sua conta", "Comece a organizar seu estabelecimento hoje."],
     forgot: ["Esqueceu a senha?", "Enviaremos um link para você criar outra."],
   };
 
