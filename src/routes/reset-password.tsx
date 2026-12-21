@@ -10,9 +10,9 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Criar nova senha — BarberPro" },
-      { name: "description", content: "Defina uma nova senha para sua conta BarberPro." },
-      { property: "og:title", content: "Criar nova senha — BarberPro" },
+      { title: "Criar nova senha — Agendaaê" },
+      { name: "description", content: "Defina uma nova senha para sua conta Agendaaê." },
+      { property: "og:title", content: "Criar nova senha — Agendaaê" },
       { property: "og:description", content: "Defina uma nova senha para sua conta." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
