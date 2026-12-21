@@ -9,9 +9,9 @@ export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
     meta: [
       { title: "Painel — BarberPro" },
-      { name: "description", content: "Painel da sua barbearia no BarberPro." },
+      { name: "description", content: "Painel do seu estabelecimento no BarberPro." },
       { property: "og:title", content: "Painel — BarberPro" },
-      { property: "og:description", content: "Painel da sua barbearia no BarberPro." },
+      { property: "og:description", content: "Painel do seu estabelecimento no BarberPro." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/painel")({
 const ROLE_LABEL: Record<string, string> = {
   owner: "Proprietário",
   admin: "Administrador",
-  barber: "Barbeiro",
+  barber: "Profissional",
   receptionist: "Recepcionista",
 };
 
@@ -64,14 +64,14 @@ function Painel() {
         {shops.isLoading ? (
           <p className="mt-6 text-muted-foreground">Carregando...</p>
         ) : shops.isError ? (
-          <p className="mt-6 text-destructive">Não foi possível carregar suas barbearias.</p>
+          <p className="mt-6 text-destructive">Não foi possível carregar seus estabelecimentos.</p>
         ) : !shops.data?.length || creating ? (
           <section className="mt-8 rounded-lg border border-border bg-card p-6 sm:p-8">
             <h2 className="font-display text-2xl font-bold">
-              {shops.data?.length ? "Nova barbearia" : "Vamos cadastrar sua barbearia"}
+              {shops.data?.length ? "Novo estabelecimento" : "Vamos cadastrar seu estabelecimento"}
             </h2>
             <p className="mt-2 mb-6 text-muted-foreground">
-              Você poderá alterar esses dados depois. Quem cria a barbearia se torna o proprietário.
+              Você poderá alterar esses dados depois. Quem cria o estabelecimento se torna o proprietário.
             </p>
             <CreateBarbershopForm onDone={() => setCreating(false)} />
             {creating && (
@@ -81,8 +81,8 @@ function Painel() {
         ) : (
           <section className="mt-8">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-2xl font-bold">Suas barbearias</h2>
-              <Button variant="outline" size="sm" onClick={() => setCreating(true)}>Nova barbearia</Button>
+              <h2 className="font-display text-2xl font-bold">Seus estabelecimentos</h2>
+              <Button variant="outline" size="sm" onClick={() => setCreating(true)}>Novo estabelecimento</Button>
             </div>
             <ul className="grid gap-3">
               {shops.data.map((m) => m.barbershop && (
@@ -99,7 +99,7 @@ function Painel() {
                       <Link to="/servicos">Serviços</Link>
                     </Button>
                     <Button asChild size="sm" variant="outline">
-                      <Link to="/barbeiros">Barbeiros</Link>
+                      <Link to="/barbeiros">Profissionais</Link>
                     </Button>
                     <Button asChild size="sm" variant="outline">
                       <Link to="/clientes">Clientes</Link>
