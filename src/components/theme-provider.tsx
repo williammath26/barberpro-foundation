@@ -8,16 +8,18 @@ const THEME_STORAGE_KEY = "agendaae-theme";
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
-  const initialized = useRef(false);
+  const skipInitialThemeEffect = useRef(true);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-    initialized.current = true;
   }, []);
 
   useEffect(() => {
-    if (!initialized.current) return;
+    if (skipInitialThemeEffect.current) {
+      skipInitialThemeEffect.current = false;
+      return;
+    }
     document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.style.colorScheme = theme;
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
