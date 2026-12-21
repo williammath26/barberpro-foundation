@@ -30,12 +30,12 @@ type ServiceRow = Database["public"]["Tables"]["services"]["Row"];
 export const Route = createFileRoute("/_authenticated/servicos")({
   head: () => ({
     meta: [
-      { title: "Serviços — BarberPro" },
+      { title: "Serviços — Agendaaê" },
       {
         name: "description",
         content: "Cadastre os serviços do seu estabelecimento com nome, preço e duração.",
       },
-      { property: "og:title", content: "Serviços — BarberPro" },
+      { property: "og:title", content: "Serviços — Agendaaê" },
       {
         property: "og:description",
         content: "Cadastre os serviços do seu estabelecimento com nome, preço e duração.",
