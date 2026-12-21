@@ -22,7 +22,7 @@ export function AppHeader({ shops, activeShopId, onSelectShop }: { shops: MyMemb
   return (
     <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-border/80 bg-background/90 px-4 py-3 backdrop-blur-md sm:px-6">
       <Link to="/painel" search={activeShopId ? { shop: activeShopId } : {}} className="rounded-lg font-display text-xl font-bold tracking-tight transition-opacity hover:opacity-80">
-        Agend<span className="text-primary">aê</span>
+        Agenda<span className="text-primary">aê</span>
       </Link>
       <div className="flex items-center gap-2 sm:gap-3">
         {activeShop && shops.length > 1 && (
