@@ -1,4 +1,4 @@
-# BarberPro — Banco de dados
+# Agendaaê — Banco de dados
 
 Fuso padrão: `America/Fortaleza` (coluna `barbershops.timezone`). Datas em TIMESTAMPTZ; `working_hours` usa hora local da barbearia.
 
