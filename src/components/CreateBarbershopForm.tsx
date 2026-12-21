@@ -19,7 +19,7 @@ export function CreateBarbershopForm({ onDone }: { onDone?: () => void }) {
     e.preventDefault();
     const base = slugify(name);
     if (name.trim().length < 2 || !base) {
-      toast.error("Informe um nome válido para a barbearia.");
+      toast.error("Informe um nome válido para o estabelecimento.");
       return;
     }
     setLoading(true);
@@ -34,7 +34,7 @@ export function CreateBarbershopForm({ onDone }: { onDone?: () => void }) {
           address: address.trim() || null,
         });
         if (!error) {
-          toast.success("Barbearia criada! Você é o proprietário.");
+          toast.success("Estabelecimento criado! Você é o proprietário.");
           await queryClient.invalidateQueries({ queryKey: ["my-barbershops"] });
           onDone?.();
           return;
@@ -43,7 +43,7 @@ export function CreateBarbershopForm({ onDone }: { onDone?: () => void }) {
       }
       throw new Error("slug");
     } catch {
-      toast.error("Não foi possível criar a barbearia. Tente novamente.");
+      toast.error("Não foi possível criar o estabelecimento. Tente novamente.");
     } finally {
       setLoading(false);
     }
@@ -52,7 +52,7 @@ export function CreateBarbershopForm({ onDone }: { onDone?: () => void }) {
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="shop-name">Nome da barbearia *</Label>
+        <Label htmlFor="shop-name">Nome do estabelecimento *</Label>
         <Input id="shop-name" required maxLength={120} value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex.: Navalha de Ouro" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -61,7 +61,7 @@ export function CreateBarbershopForm({ onDone }: { onDone?: () => void }) {
           <Input id="shop-phone" type="tel" maxLength={30} value={phone} onChange={(e) => setPhone(e.target.value)} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="shop-email">E-mail da barbearia</Label>
+          <Label htmlFor="shop-email">E-mail do estabelecimento</Label>
           <Input id="shop-email" type="email" maxLength={150} value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
       </div>
@@ -70,7 +70,7 @@ export function CreateBarbershopForm({ onDone }: { onDone?: () => void }) {
         <Input id="shop-address" maxLength={250} value={address} onChange={(e) => setAddress(e.target.value)} />
       </div>
       <Button type="submit" className="mt-2 h-11" disabled={loading}>
-        {loading ? "Criando..." : "Criar barbearia"}
+        {loading ? "Criando..." : "Criar estabelecimento"}
       </Button>
     </form>
   );
