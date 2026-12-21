@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { ThemeProvider } from "@/components/theme-provider";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -83,11 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "BarberPro" },
-      { name: "description", content: "Plataforma SaaS de gestão para barbearias" },
+      { title: "Agendaaê" },
+      { name: "description", content: "Agendamentos simples para o seu estabelecimento." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "BarberPro" },
-      { property: "og:description", content: "Plataforma SaaS de gestão para barbearias" },
+      { property: "og:title", content: "Agendaaê" },
+      { property: "og:description", content: "Agendamentos simples para o seu estabelecimento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -142,8 +143,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <Toaster richColors position="top-center" />
+      <ThemeProvider>
+        <Outlet />
+        <Toaster richColors position="top-center" />
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
