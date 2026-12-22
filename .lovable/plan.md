@@ -4,9 +4,9 @@
 
 Permitir que visitantes sem conta consultem um estabelecimento pelo slug, vejam horários livres e registrem um atendimento com nome e telefone. Entregar as três operações PostgreSQL, documentação e testes. A tela `/agendar/:slug` não será desenvolvida nesta etapa de infraestrutura.
 
-A regra central é: um visitante pode reservar um horário, mas não pode consultar clientes ou atendimentos de outras pessoas nem acessar dados privados de outro estabelecimento.
+Um visitante pode reservar, mas nunca consultar clientes ou atendimentos de terceiros.
 
-Nenhuma alteração no banco será executada antes da aprovação deste plano. A implementação será aditiva, sem remover tabelas, colunas, políticas, funções ou dados existentes.
+Aguardar aprovação. Implementação aditiva, sem remover tabelas, colunas, políticas, funções ou dados existentes.
 
 ## Análise confirmada no banco atual
 
@@ -21,7 +21,7 @@ Nenhuma alteração no banco será executada antes da aprovação deste plano. A
 
 ### Caminhos existentes revisados
 
-A agenda interna consulta estabelecimentos e dados do dia, usa a função de ocupação para disponibilidade, revalida antes da inserção e altera estados diretamente sob RLS. O histórico de clientes lê atendimentos sob RLS. Os gatilhos de proteção do estabelecimento e de atualização, além das chaves estrangeiras e exclusão, permanecem intactos. Nenhum desses caminhos receberá mudanças de comportamento.
+Revisei consultas, revalidação, criação e alterações de estado na agenda interna, além do histórico de clientes. Esses caminhos usam RLS e permanecerão inalterados, assim como os gatilhos, chaves estrangeiras e exclusão.
 
 ## Operações propostas
 
