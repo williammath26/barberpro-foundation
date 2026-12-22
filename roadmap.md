@@ -17,4 +17,4 @@
 - [x] Clientes: cadastro, busca e histórico.
 - [ ] Equipe: convidar administradores e recepcionistas.
 - [ ] Agendamento pelo cliente: página pública escolhendo serviço, barbeiro e horário.
-- [ ] Página pública sem login: precisa de política de leitura anônima para barbearia, barbeiros e serviços ativos.
+- [ ] Infraestrutura de agendamento público: três funções com permissões explícitas, documentação e testes; sem liberar leitura anônima das tabelas.

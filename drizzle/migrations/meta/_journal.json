@@ -29,6 +29,13 @@
       "when": 1795030677550,
       "tag": "0003_fk_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797939329771,
+      "tag": "0004_public_booking_functions",
+      "breakpoints": true
     }
   ]
 }

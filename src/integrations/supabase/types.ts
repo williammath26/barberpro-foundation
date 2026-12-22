@@ -532,6 +532,17 @@ export type Database = {
         Returns: boolean
       }
       can_view_profile: { Args: { _profile_id: string }; Returns: boolean }
+      create_public_appointment: {
+        Args: {
+          _barber_id: string
+          _full_name: string
+          _phone: string
+          _service_id: string
+          _slug: string
+          _starts_at: string
+        }
+        Returns: Json
+      }
       get_barber_busy_slots: {
         Args: { _barber_id: string; _from: string; _to: string }
         Returns: {
@@ -539,6 +550,19 @@ export type Database = {
           starts_at: string
         }[]
       }
+      get_public_available_slots: {
+        Args: {
+          _barber_id: string
+          _date: string
+          _service_id: string
+          _slug: string
+        }
+        Returns: {
+          ends_at: string
+          starts_at: string
+        }[]
+      }
+      get_public_booking_page: { Args: { _slug: string }; Returns: Json }
       has_shop_role: {
         Args: {
           _roles: Database["public"]["Enums"]["shop_role"][]
