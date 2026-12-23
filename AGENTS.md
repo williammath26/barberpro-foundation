@@ -39,3 +39,5 @@ use the editor.
 - Agenda uses shop-local IANA timezone conversion and the existing busy-slot RPC (including time off); always recheck before insertion and keep the database exclusion constraint as the final concurrent-booking guard.
 - Agenda queries are tenant-scoped, user-keyed, and day-bounded; preserve RLS on direct client reads/writes and invalidate availability, day lists, and customer histories after changes.
 - Agenda analytics use inline optional Lovable event calls at successful query/mutation branches; omit identifiers and personal data, distinguish preflight and database conflicts, and never let telemetry failures affect bookings.
+
+- Public booking uses only the three whitelisted PostgreSQL RPCs; anonymous creation must use a sessionless publishable client, while existing table RLS and internal booking triggers remain unchanged to preserve privacy and internal behavior.

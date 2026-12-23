@@ -109,6 +109,13 @@ def slots(api, args):
     return result
 
 
+def assert_conflict(response):
+    # PostgREST maps SQLSTATE 23P01 to HTTP 400 (unlike unique/FK 409).
+    assert response.status_code == 400, response.text[:180]
+    assert response.json()['code'] == '23P01', response.text[:180]
+    assert response.json()['message'] == 'Horário indisponível. Atualize os horários e escolha outro.'
+
+
 def booking(args, start):
     return {key: value for key, value in args.items() if key != '_date'} | {
         '_starts_at': start, '_full_name': 'Cliente de teste', '_phone': '(11) 99999-9999'}
@@ -147,7 +154,8 @@ def test_working_hours_lunch_and_day_bounds(api, setup):
     local = [dt.datetime.fromisoformat(row['starts_at']).astimezone(ZoneInfo(shop['timezone'])) for row in result]
     assert local[0].time() == dt.time(9)
     assert local[-1].time() == dt.time(17, 30)
-    assert len(local) == 36
+    # 09:00–11:30: 11 starts; 13:00–17:30: 19 starts.
+    assert len(local) == 30
     assert all(value.date() == date and (value.time() <= dt.time(11, 30) or value.time() >= dt.time(13)) for value in local)
     assert all((dt.datetime.fromisoformat(row['ends_at']) - dt.datetime.fromisoformat(row['starts_at'])).total_seconds() == 1800 for row in result)
 
@@ -162,7 +170,7 @@ def test_time_off_and_adjacent_booking(api, setup):
     assert start not in [row['starts_at'] for row in refreshed]
     assert available[1]['starts_at'] not in [row['starts_at'] for row in refreshed]
     assert end in [row['starts_at'] for row in refreshed]
-    assert api.rpc('create_public_appointment', booking(args, start)).status_code == 409
+    assert_conflict(api.rpc('create_public_appointment', booking(args, start)))
     assert api.rpc('create_public_appointment', booking(args, end)).status_code == 200
 
 
@@ -205,7 +213,7 @@ def test_invalid_input_no_orphans(api, setup, field, value):
 def test_off_grid_start_and_null_dates(api, setup):
     shop, _, _, date, args = setup
     start = dt.datetime.fromisoformat(slots(api, args)[0]['starts_at']) + dt.timedelta(minutes=1)
-    assert api.rpc('create_public_appointment', booking(args, start.isoformat())).status_code == 409
+    assert_conflict(api.rpc('create_public_appointment', booking(args, start.isoformat())))
     assert api.rpc('get_public_available_slots', args | {'_date': None}).status_code == 400
     assert api.rpc('get_public_available_slots', args | {'_date': 'infinity'}).status_code == 400
     assert slots(api, args | {'_date': (date - dt.timedelta(days=14)).isoformat()}) == []
@@ -230,7 +238,7 @@ def test_server_price_duration_and_duplicate_phone_no_identity_link(api, setup):
     assert len(customers) == 2
     assert next(row for row in customers if row['id'] == existing['id'])['full_name'] == 'Histórico protegido'
     assert all(row['profile_id'] is None for row in customers)
-    assert api.rpc('create_public_appointment', booking(args, available[0]['starts_at'])).status_code == 409
+    assert_conflict(api.rpc('create_public_appointment', booking(args, available[0]['starts_at'])))
     assert len(api.rows('customers', shop['id'])) == 2
 
 
@@ -259,7 +267,8 @@ def test_concurrent_public_reservations_only_one_and_adjacent_allowed(api, setup
     payload = booking(args, available[0]['starts_at'])
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         responses = list(pool.map(lambda _: api.rpc('create_public_appointment', payload), range(2)))
-    assert sorted(response.status_code for response in responses) == [200, 409]
+    assert sorted(response.status_code for response in responses) == [200, 400]
+    assert_conflict(next(response for response in responses if response.status_code == 400))
     assert len(api.rows('appointments', shop['id'])) == len(api.rows('customers', shop['id'])) == 1
     assert api.rpc('create_public_appointment', booking(args, available[0]['ends_at'])).status_code == 200
     assert len(api.rows('appointments', shop['id'])) == 2
@@ -275,8 +284,13 @@ def test_internal_creation_cancel_and_public_competition(api, setup):
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         public = pool.submit(api.rpc, 'create_public_appointment', booking(args, available[0]['starts_at']))
         internal = pool.submit(api.call, 'POST', 'appointments', data=payload)
-        statuses = public.result().status_code, internal.result().status_code
-    assert statuses in [(200, 409), (409, 201)]
+        public_response, internal_response = public.result(), internal.result()
+        statuses = public_response.status_code, internal_response.status_code
+    assert statuses in [(200, 400), (400, 201)]
+    if statuses[0] == 400:
+        assert_conflict(public_response)
+    else:
+        assert internal_response.json()['code'] == '23P01'
     appointments = api.rows('appointments', shop['id'])
     assert len(appointments) == 1
     appointment = appointments[0]
@@ -306,3 +320,36 @@ def test_timezone_and_dst_nonexistent_local_times(api):
     assert {value.utcoffset() for value in starts} == {dt.timedelta(hours=-5), dt.timedelta(hours=-4)}
     assert all(value.date() == spring for value in starts)
     assert api.rpc('create_public_appointment', booking(args, result[0]['starts_at'])).status_code == 200
+
+
+def test_price_and_duration_reloaded_at_confirmation(api, setup):
+    shop, service, _, _, args = setup
+    start = slots(api, args)[0]['starts_at']
+    assert api.call('PATCH', 'services', params={'id': 'eq.' + service['id']},
+                    data={'price': 99.25, 'duration_minutes': 45}).status_code == 204
+    response = api.rpc('create_public_appointment', booking(args, start))
+    assert response.status_code == 200
+    assert response.json()['price'] == 99.25
+    assert response.json()['duration_minutes'] == 45
+    appointment = api.rows('appointments', shop['id'])[0]
+    assert appointment['price'] == 99.25 and appointment['duration_minutes'] == 45
+    assert (dt.datetime.fromisoformat(appointment['ends_at']) -
+            dt.datetime.fromisoformat(appointment['starts_at'])).total_seconds() == 2700
+
+
+def test_fall_dst_preserves_real_duration_and_shop_day(api):
+    shop, service, barber = api.shop('America/New_York')
+    year = dt.datetime.now(dt.timezone.utc).year + 1
+    november = dt.date(year, 11, 1)
+    fall = november + dt.timedelta(days=(6 - november.weekday()) % 7)
+    assert api.call('DELETE', 'working_hours', params={'barbershop_id': 'eq.' + shop['id']}).status_code == 204
+    api.insert('working_hours', {'barbershop_id': shop['id'], 'barber_id': barber['id'],
+                                'weekday': 0, 'start_time': '00:00', 'end_time': '05:00'})
+    args = {'_slug': shop['slug'], '_service_id': service['id'], '_barber_id': barber['id'], '_date': fall.isoformat()}
+    result = slots(api, args)
+    starts = [dt.datetime.fromisoformat(row['starts_at']).astimezone(ZoneInfo('America/New_York')) for row in result]
+    assert starts and all(value.date() == fall for value in starts)
+    assert {value.utcoffset() for value in starts} == {dt.timedelta(hours=-5), dt.timedelta(hours=-4)}
+    assert all((dt.datetime.fromisoformat(row['ends_at']) - dt.datetime.fromisoformat(row['starts_at'])).total_seconds() == 1800 for row in result)
+    repeated_hour = next(row for row in result if dt.datetime.fromisoformat(row['starts_at']).astimezone(ZoneInfo('America/New_York')).hour == 1)
+    assert api.rpc('create_public_appointment', booking(args, repeated_hour['starts_at'])).status_code == 200
