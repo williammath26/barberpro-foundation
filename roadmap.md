@@ -17,4 +17,4 @@
 - [x] Clientes: cadastro, busca e histórico.
 - [ ] Equipe: convidar administradores e recepcionistas.
 - [ ] Agendamento pelo cliente: página pública escolhendo serviço, barbeiro e horário.
-- [ ] Infraestrutura de agendamento público: três funções com permissões explícitas, documentação e testes; sem liberar leitura anônima das tabelas.
+- [x] Infraestrutura de agendamento público: três funções com permissões explícitas e documentação; 27 testes reais de integração e 48 testes de regressão passaram, sem liberar leitura anônima das tabelas.
